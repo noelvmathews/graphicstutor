@@ -1,44 +1,20 @@
 # ORTHOS — Engineering Graphics, line by line
 
-A free, offline-capable study app: every construction is drawn **one line per click**, the camera follows the pencil,
-and each stage explains *why*. Includes a landing page, onboarding, XP / levels / streaks / badges, daily challenge,
-quizzes, notes, formula sheet, calculators and a progress dashboard.
+An offline-capable Engineering Graphics study studio: every construction is drawn **one line per click**, the camera follows the pencil, each stage explains *why*, and every problem includes an interactive **3D View** viewport, quick quizzes, notes, formula sheet, calculators, and XP/streak tracking.
 
-## Run it
+## Complete Question Bank (66 Solved Problems Across 4 Modules)
+* **Module 1 — Projections of Points and Lines (21 problems):** Points in all four quadrants & reference planes (`Q1 (i)–(ix)`), plus Lines `Q1–Q20` (parallel/perpendicular lines, traces `HT`/`VT`, rotating-line method, mid-point/ratio division, and fourth-quadrant Line PQ).
+* **Module 2 — Projections of Solids (15 problems):** `Q1(i)`, `Q1(ii)`, and `Q2–Q14` (pyramids on slant edges/faces/corners, cubes on solid diagonals, hexagonal/square/triangular prisms, cones on generators, cylinders, and freely suspended pyramids).
+* **Module 3 — Development & Sections of Surfaces (16 problems):** All 9 Development of Surfaces problems (`Q1–Q9`) plus all 7 Sections of Solids problems (`Q1–Q7`) with cutting planes, hatching, and auxiliary true-shape views (`X1Y1`).
+* **Module 4 — Isometric Projection (14 problems):** `Q1(a)`, `Q1(b)`, and `Q2–Q13` (isometric scales, plane laminae, four-centre ellipses, prisms, pyramids, spheres, frustums, funnels, and composite solids).
+
+## Run Locally & Build
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm run build        # production build in dist/ (any sub-folder / static host; installable + offline)
+npm run build        # outputs production build to dist/
 ```
 
-## What's inside
-| Area | Where |
-|------|-------|
-| Pages: Home (landing → dashboard), Library, Study, Tools, Progress, Settings | `src/pages/` |
-| Drawing engine & camera | `src/engine/`, `src/components/Canvas.tsx` |
-| Questions (computed from dimensions) | `src/questions/` — `index.ts` lists the modules |
-| Quizzes · formulas | `src/data/` |
-| XP, levels, streaks, badges, daily challenge, backup | `src/state/store.ts` |
-| Product name / tagline | `src/brand.ts` |
-
-## Question bank
-* **Module 1 — Projections of Points and Lines:** Q1 — Line PQ (TL = 60 mm, TVL = 50 mm, FVL = 39 mm, end P in VP and 10 mm below HP, 4th quadrant).
-
-### Adding a question
-Create `src/questions/<name>.ts` that returns a `Question` (see `q4.ts` — the shortest one — as a template):
-declare stages with `S.stage(title, why)` and one `S.add(title, prims)` per click, with coordinates computed from the
-given dimensions. Then add it to the module in `src/questions/index.ts` and (optionally) a 2-question quiz in
-`src/data/quizzes.ts`. The viewer, XP, progress, export and library pick it up automatically.
-
-## XP rules (editable in `src/state/store.ts`)
-+1 per new line drawn in order · +30 finishing a question (80 % of lines drawn in sequence — jumping to “End” earns nothing) ·
-+25 finishing in Practice mode · +10 per correct quiz answer (first try) · +40 daily challenge · +10 daily-goal bonus ·
-+20 welcome. Level *n* starts at 50·(n−1)² XP.
-
-## Privacy
-No accounts, no tracking. Progress is stored in the browser (`localStorage`); export/import a backup in Settings.
-
-## Accuracy note
-Numbers are computed from the question's dimensions and match the worked answers in the course PDFs (e.g. Q3 TL = 65.0,
-Q6 oP = 40.7, Q9 θ = 141.8°). Always compare with your own working and your instructor's conventions.
-Q8 assumes the 45° plane starts 10 mm above the base on the left edge (as in the PDF figure) — change `zAt()` in `q8.ts` if your key differs.
+## Deploy to GitHub Pages (`noelvmathews.github.io`)
+1. Upload the contents of `orthos-app/` to the root of your `noelvmathews.github.io` repository (or run `npm run build` and upload the contents of `dist/`).
+2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions** (the included `.github/workflows/deploy.yml` builds and publishes `dist/` automatically on push to `main`).

@@ -1,4 +1,4 @@
-import { Arc, Dm, Dot, L, T, f1, rad } from "../engine/geo";
+import { Arc, Dm, Dot, L, T, rad } from "../engine/geo";
 import { Sheet } from "../engine/sheet";
 import type { Pt, Question } from "../engine/types";
 import { xyLine } from "./common";

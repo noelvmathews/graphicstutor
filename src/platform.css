@@ -65,7 +65,7 @@ a.brand { color: inherit; }
 .feature { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 .feature b { display: block; margin: 12px 0 6px; font-size: 15.5px; } .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .f-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(153, 184, 152, .16); color: var(--sage); }
-.mod-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.mod-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .mod-card { text-align: left; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); transition: transform .18s, border-color .18s; display: block; }
 .mod-card:hover { transform: translateY(-3px); border-color: var(--sage); }
 .mod-card b { font: 500 10.5px "DM Mono", monospace; letter-spacing: .12em; color: var(--sage); }
@@ -101,7 +101,7 @@ a.brand { color: inherit; }
 .tip svg { color: var(--peach); flex: none; } .tip b { color: var(--text); }
 
 /* ===== library ===== */
-.mod-select { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+.mod-select { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
 .mod-tab { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; border-radius: 15px; border: 1px solid var(--line); background: var(--panel); }
 .mod-tab b { display: block; font-size: 14px; } .mod-tab small { color: var(--muted); font-size: 11.5px; }
 .mod-tab.on { border-color: var(--sage); background: linear-gradient(120deg, var(--panel), rgba(153, 184, 152, .16)); }
@@ -222,3 +222,9 @@ body.calm *, body.calm *::before { transition-duration: .01ms !important; }
 }
 @media (max-width: 560px) { .stat-row { grid-template-columns: 1fr 1fr; } .stat > b { font-size: 20px; } .modal { padding: 24px; } }
 @media print { .sidebar, .mobilebar, .panel, .tabs, .qnav, .toaster, .foot, .tools, .legend { display: none !important; } .app { display: block; } body { background: #fff; color: #000; } }
+
+/* ===== 3D Viewer ===== */
+.viewer3d { display: grid; gap: 12px; }
+.v3d-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.v3d-stage { height: 340px; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(circle at 50% 40%, #243238, #161e22); cursor: grab; touch-action: none; user-select: none; overflow: hidden; }
+.v3d-stage:active { cursor: grabbing; }

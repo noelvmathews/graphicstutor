@@ -49,12 +49,12 @@ export function levelInfo(xp: number) {
 /* --------------------------------------------------------------- badges */
 export interface Badge { id: string; name: string; desc: string; icon: string; test: (s: State) => boolean }
 const doneCount = (s: State) => Object.values(s.progress).filter((p) => p.done).length;
-const m1 = modules[0];
+const m3 = modules.find((m) => m.id === 3) ?? modules[0];
 export const BADGES: Badge[] = [
   { id: "first-line", name: "First Line", desc: "Draw your first line", icon: "✏️", test: (s) => Object.values(s.progress).some((p) => p.seen > 0) },
   { id: "first-done", name: "First Construction", desc: "Complete a question", icon: "📐", test: (s) => doneCount(s) >= 1 },
   { id: "five-done", name: "On a Roll", desc: "Complete 5 questions", icon: "🔥", test: (s) => doneCount(s) >= 5 },
-  { id: "module-1", name: "Line Master", desc: "Complete every Points & Lines question", icon: "🧩", test: (s) => !!m1 && m1.questions.length > 0 && m1.questions.every((q) => s.progress[q.uid]?.done) },
+  { id: "module-3", name: "Surface & Section Master", desc: "Complete every Module 3 question", icon: "🧩", test: (s) => !!m3 && m3.questions.length > 0 && m3.questions.every((q) => s.progress[q.uid]?.done) },
   { id: "streak-3", name: "Three in a Row", desc: "3-day streak", icon: "🔥", test: (s) => s.streak.best >= 3 },
   { id: "streak-7", name: "Week of Lines", desc: "7-day streak", icon: "🌟", test: (s) => s.streak.best >= 7 },
   { id: "streak-30", name: "Unstoppable", desc: "30-day streak", icon: "👑", test: (s) => s.streak.best >= 30 },

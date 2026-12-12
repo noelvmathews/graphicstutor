@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  BookOpen, Check, ChevronLeft, ChevronRight, Crosshair, Download, Eye, GraduationCap, HelpCircle,
+  BookOpen, Box, Check, ChevronLeft, ChevronRight, Crosshair, Download, Eye, GraduationCap, HelpCircle,
   Image as ImageIcon, Lightbulb, NotebookPen, Pause, Play, RotateCcw, SkipForward, Star,
 } from "lucide-react";
 import Canvas, { type ZoomMode } from "../components/Canvas";
+import Viewer3D from "../components/Viewer3D";
 import { byUid, compiledOf, difficulty, minutes, modules } from "../questions";
 import { quizzes } from "../data/quizzes";
 import { actions, dailyUid, today, useStore } from "../state/store";
@@ -11,7 +12,7 @@ import { downloadPng, downloadSvg } from "../engine/export";
 
 type Speed = "slow" | "normal" | "fast";
 const DELAY: Record<Speed, number> = { slow: 3600, normal: 2200, fast: 1300 };
-type Tab = "idea" | "quiz" | "notes" | "export";
+type Tab = "idea" | "view3d" | "quiz" | "notes" | "export";
 
 export default function Study({ uid, go }: { uid: string; go: (h: string) => void }) {
   const q = byUid(uid);
@@ -198,6 +199,29 @@ function StudyInner({ uid, go }: { uid: string; go: (h: string) => void }) {
             })}
           </div>
 
+          <div className="all-steps-box">
+            <div className="panel-head">
+              <div className="overline">ALL STEP-BY-STEP DETAILS ({total})</div>
+              <button className="link-btn" onClick={() => jump(finished ? 0 : total)}>{finished ? "Reset" : "Show all"}</button>
+            </div>
+            <div className="all-steps-list">
+              {q.steps.map((stItem, idxStep) => {
+                const nStep = idxStep + 1;
+                const isCur = step === nStep;
+                const isDone = step > nStep;
+                return (
+                  <button key={nStep} className={"step-row" + (isCur ? " active" : isDone ? " done" : "")} onClick={() => jump(nStep)}>
+                    <span className="sr-n">{nStep}</span>
+                    <span>
+                      <b>{stItem.title}</b>
+                      {stItem.note && <small>{stItem.note}</small>}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="opts">
             <button className={"opt" + (follow ? " on" : "")} onClick={() => setFollow((f) => !f)}><Crosshair size={14} /> Zoom to each new line</button>
             {follow && (
@@ -215,7 +239,7 @@ function StudyInner({ uid, go }: { uid: string; go: (h: string) => void }) {
       </div>
 
       <div className="tabs" role="tablist">
-        {([["idea", "Answer & numbers", BookOpen], ["quiz", "Quick quiz · +10 XP each", HelpCircle], ["notes", "My notes", NotebookPen], ["export", "Download", Download]] as const).map(([id, label, Icon]) => (
+        {([["idea", "Answer & numbers", BookOpen], ["view3d", "3D View", Box], ["quiz", "Quick quiz · +10 XP each", HelpCircle], ["notes", "My notes", NotebookPen], ["export", "Download", Download]] as const).map(([id, label, Icon]) => (
           <button key={id} role="tab" aria-selected={tab === id} className={"tab" + (tab === id ? " on" : "")} onClick={() => setTab(id)}><Icon size={15} /> {label}</button>
         ))}
       </div>
@@ -227,6 +251,7 @@ function StudyInner({ uid, go }: { uid: string; go: (h: string) => void }) {
             <div className="facts">{q.facts.map((f) => <div className="fact" key={f.label}><small>{f.label}</small><b>{f.value}</b></div>)}</div>
           </div>
         ) : <p className="muted">Practice mode is on — finish the construction (or reveal the answer above) to see the final numbers.</p>)}
+        {tab === "view3d" && <Viewer3D q={q} />}
         {tab === "quiz" && <Quiz uid={uid} />}
         {tab === "notes" && <Notes uid={uid} initial={p?.note ?? ""} />}
         {tab === "export" && (

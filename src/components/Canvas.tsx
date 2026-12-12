@@ -36,9 +36,10 @@ function useSize(ref: React.RefObject<HTMLDivElement | null>) {
   return s;
 }
 
-function renderNode(n: Node, j: number, latest: boolean, u: number) {
+function renderNode(n: Node, j: number, latest: boolean, u: number, delay = 0, after = 0) {
+  const late = latest ? { animationDelay: `${after}s` } : undefined;
   if (n.tag === "dot") {
-    return <circle key={j} cx={n.x} cy={n.y} r={Math.max(0.8, 2.7 * u)} fill={latest ? RED : INK} className={latest ? "fade" : undefined} />;
+    return <circle key={j} cx={n.x} cy={n.y} r={Math.max(0.8, 2.7 * u)} fill={latest ? RED : INK} className={latest ? "fade" : undefined} style={late} />;
   }
   if (n.tag === "text") {
     const fs = Math.min(7.5, Math.max(3.2, 12.5 * u));
@@ -52,33 +53,51 @@ function renderNode(n: Node, j: number, latest: boolean, u: number) {
         transform={n.rot ? `rotate(${-n.rot} ${n.x} ${n.y})` : undefined}
         fill={n.kind === "dim" ? DIM : latest ? RED : INK}
         stroke={PAPER} strokeWidth={fs * 0.3} paintOrder="stroke" strokeLinejoin="round"
-        className={latest ? "fade" : undefined}
+        className={latest ? "fade" : undefined} style={late}
       >
         {n.s}
       </text>
     );
   }
   if (n.kind === "tint") {
-    return <path key={j} d={n.d} fill={SAGE} fillOpacity={0.3} stroke="none" className={latest ? "fade" : undefined} pointerEvents="none" />;
+    return <path key={j} d={n.d} fill={SAGE} fillOpacity={0.3} stroke="none" className={latest ? "fade" : undefined} style={late} pointerEvents="none" />;
   }
   const st = STROKE[n.kind];
   const col = latest ? RED : st.c;
-  const dashed = !!st.dash;
-  const anim = latest ? (dashed || n.arrow ? "fade" : "draw") : undefined;
+  const dash = st.dash?.map((v) => v * u).join(" ");
   const sw = (st.w + (latest ? 1 : 0)) * u;
+  const pen = latest && !n.arrow;
+  const timing = { animationDelay: `${delay}s` };
+  const stroke = { d: n.d, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  // dashed lines keep their pattern: a solid "pen" inside a mask uncovers them from start to end
+  const maskId = pen && dash ? `pen-${j}` : undefined;
   return (
     <g key={j}>
-      {latest && !n.arrow && (
-        <path d={n.d} fill="none" stroke={PEACH} strokeWidth={(st.w + 7) * u} strokeLinecap="round" strokeLinejoin="round" opacity={0.85} pathLength={dashed ? undefined : 1} className={anim} />
+      {maskId && (
+        <mask id={maskId} maskUnits="userSpaceOnUse" x={-5000} y={-5000} width={10000} height={10000}>
+          <path {...stroke} stroke="#fff" strokeWidth={(st.w + 9) * u} pathLength={1} className="draw" style={timing} />
+        </mask>
       )}
+      {pen && <path {...stroke} stroke={PEACH} strokeWidth={(st.w + 7) * u} opacity={0.85} pathLength={1} className="draw" style={timing} />}
       <path
-        d={n.d} fill={n.arrow ? col : "none"} stroke={col} strokeWidth={n.arrow ? 0 : sw}
-        strokeLinecap="round" strokeLinejoin="round"
-        strokeDasharray={dashed ? st.dash!.map((v) => v * u).join(" ") : undefined}
-        pathLength={anim === "draw" ? 1 : undefined} className={anim}
+        {...stroke} fill={n.arrow ? col : "none"} stroke={col} strokeWidth={n.arrow ? 0 : sw} strokeDasharray={dash}
+        mask={maskId && `url(#${maskId})`}
+        pathLength={pen && !dash ? 1 : undefined}
+        className={latest ? (n.arrow ? "fade" : dash ? undefined : "draw") : undefined}
+        style={n.arrow ? late : pen && !dash ? timing : undefined}
       />
     </g>
   );
+}
+
+/** the newest step is drawn one stroke after another; arrows and labels follow the last stroke */
+function renderLatest(ns: Node[], u: number) {
+  const isStroke = (n: Node) => n.tag === "path" && !n.arrow && n.kind !== "tint";
+  const count = ns.filter(isStroke).length;
+  const gap = Math.min(0.45, 1.6 / Math.max(1, count - 1));
+  const after = count ? (count - 1) * gap + 0.8 : 0;
+  let i = 0;
+  return ns.map((n, j) => renderNode(n, j, true, u, isStroke(n) ? i++ * gap : 0, after));
 }
 
 interface Props {
@@ -224,11 +243,11 @@ export default function Canvas({ compiled, resetKey, step, follow, zoomMode, gri
           {grid && <rect x={sx0} y={sy0} width={sx1 - sx0} height={sy1 - sy0} fill="url(#g10)" />}
           {grid && <rect x={sx0} y={sy0} width={sx1 - sx0} height={sy1 - sy0} fill="url(#g50)" />}
           <text x={sx1 - 4} y={sy1 - 4} fontSize={Math.min(4.5, Math.max(2.4, 9 * u))} textAnchor="end" fill="#2A363B" opacity={0.4} fontFamily="'DM Mono', monospace">
-            SURFACE STUDIO · SCALE 1:1 · ALL DIMENSIONS IN MM
+            ORTHOS · SCALE 1:1 · ALL DIMENSIONS IN MM
           </text>
 
           {ghost && compiled.nodes.map((ns, i) => (i >= step ? <g key={"g" + i} opacity={0.17}>{ns.map((n, j) => renderNode(n, j, false, u))}</g> : null))}
-          {compiled.nodes.map((ns, i) => (i < step ? <g key={i}>{ns.map((n, j) => renderNode(n, j, i === step - 1, u))}</g> : null))}
+          {compiled.nodes.map((ns, i) => (i < step ? <g key={i}>{i === step - 1 ? renderLatest(ns, u) : ns.map((n, j) => renderNode(n, j, false, u))}</g> : null))}
         </svg>
 
         {step === 0 && (

@@ -1,17 +1,14 @@
 export interface Formula { title: string; formula: string; note: string; tag: string }
 
 export const formulas: Formula[] = [
-  { tag: "Basics", title: "First-angle projection", formula: "Front view ABOVE XY · Top view BELOW XY", note: "Height above HP = distance of the front view above XY. Distance in front of VP = distance of the top view below XY." },
-  { tag: "Basics", title: "True length rule", formula: "Line ∥ plane ⇒ true length in that view", note: "If a line is parallel to the VP its front view is true length; if parallel to the HP its top view is." },
-  { tag: "Basics", title: "Rotating to get true length", formula: "Swing the top view until ∥ XY, then project up", note: "Used for slant edges of pyramids: the rotated edge o′e₁′ is the true length." },
-  { tag: "Polygons", title: "Regular n-gon of side s", formula: "R = s / (2·sin(180°/n))", note: "R is the circumradius (centre to corner). Pentagon s = 20 → R = 17.0. Hexagon: R = s." },
-  { tag: "Prisms", title: "Prism lateral surface", formula: "Rectangle: (n × s) × H", note: "Stretch-out line = perimeter of the base. Full development adds the top and bottom bases." },
-  { tag: "Cylinder", title: "Cylinder lateral surface", formula: "Rectangle: πD × H", note: "Use the DIAMETER. Divide into 8 or 12 equal parts when a cut is involved." },
-  { tag: "Cone", title: "Slant height", formula: "l = √(r² + h²)", note: "The slanting side of the front view is in true length." },
-  { tag: "Cone", title: "Sector angle", formula: "θ = (r / l) × 360°", note: "r is the base RADIUS. Sector radius = l (NOT the altitude)." },
-  { tag: "Pyramid", title: "True length of a slant edge", formula: "TL = √(h² + R²)", note: "R = circumradius of the base. Square: R = side/√2. Hexagon: R = side." },
-  { tag: "Pyramid", title: "Net of a pyramid", formula: "Arc radius = TL · chords = base edge", note: "Chord angle φ = 2·sin⁻¹(s / 2·TL). Step off n chords from any point on the arc, then join to O." },
-  { tag: "Cuts", title: "Cut point on a generator / edge", formula: "distance from apex = (1 − z / h) × l", note: "z is the height of the cut point. Carry the point horizontally to the extreme generator to read the true distance." },
-  { tag: "Cuts", title: "Plane at 45° to HP through height z₀", formula: "z = z₀ + x", note: "Intersect with each generator to find the cut points p′, q′, r′ …" },
-  { tag: "Cuts", title: "Cut cylinder", formula: "height = z₀ + R·cos φ", note: "Plot these heights on the equal strips of the stretch-out line to get a sine-like curve." },
+  { tag: "Points & Lines", title: "Quadrant projection rules", formula: "Q1: a′ above, a below · Q4: both a′, a below", note: "Above HP ⇒ front view above XY; Below HP ⇒ front view below XY. In front of VP ⇒ top view below XY; Behind VP ⇒ top view above XY." },
+  { tag: "Points & Lines", title: "True length & inclinations", formula: "TVL = TL·cos θ  |  FVL = TL·cos φ", note: "Rotate top view parallel to XY and project to Locus of b′ for TL & θ; rotate front view parallel to XY and project to Locus of b for TL & φ." },
+  { tag: "Points & Lines", title: "Traces of a line (HT & VT)", formula: "a′b′ ∩ XY = h′ → HT  |  ab ∩ XY = v → VT", note: "Extend front view to XY (h′) and project vertically to top view for HT; extend top view to XY (v) and project vertically to front view for VT." },
+  { tag: "Solids", title: "Cube solid diagonal", formula: "Face diag = a√2  |  Solid diag = a√3", note: "When a cube's solid diagonal is vertical or ⊥ VP, the orthogonal projection of the cube forms a regular hexagon." },
+  { tag: "Solids", title: "Freely suspended pyramid", formula: "CG height = h / 4 from base", note: "When suspended from a corner, the line joining the suspension corner to the centre of gravity g′ (at h/4 along the axis) hangs vertically." },
+  { tag: "Sections", title: "Conic sections of a cone", formula: "∥ generator → Parabola · ∥ axis → Hyperbola", note: "Horizontal cut → Circle; all generators cut → Ellipse; parallel to slant generator → Parabola; parallel to axis → Hyperbola." },
+  { tag: "Sections", title: "True shape of section", formula: "Draw X1Y1 ∥ cutting plane line", note: "Project section points perpendicular to X1Y1 and transfer distances from the other view." },
+  { tag: "Development", title: "Prism & Cylinder lateral surface", formula: "Prism: (n × s) × H  |  Cylinder: πD × H", note: "Stretch-out line equals the true perimeter of the base." },
+  { tag: "Development", title: "Cone sector development", formula: "l = √(r² + h²)  |  θ = (r / l) × 360°", note: "Sector radius is slant height l; r is base radius (half of diameter)." },
+  { tag: "Isometric", title: "Isometric scale & Sphere rule", formula: "Iso L = 0.8165 × L  |  Sphere Proj R = True R", note: "Isometric Projection uses 0.8165 scale for edges & sphere centre height, but true radius R for the sphere circle (1.22 R in Isometric View)." },
 ];
